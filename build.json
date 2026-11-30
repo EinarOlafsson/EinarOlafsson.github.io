@@ -7,8 +7,8 @@
     "conceptDoi": "10.5281/zenodo.21343316"
   },
   "parascape": {
-    "version": "0.0.14.1"
+    "version": "0.0.15.0"
   },
-  "built": "2026-11-29T15:35:23Z",
+  "built": "2026-11-30T01:59:53Z",
   "trigger": "schedule"
 }
