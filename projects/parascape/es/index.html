@@ -114,8 +114,10 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
       <div>
         <p class="kicker"><span>Gene evidence · desktop app · web network</span> · <span class="nw">MIT</span></p>
         <h1>ParaScape</h1>
-        <p class="lede">Everything measured about <i>Toxoplasma gondii</i> genes in one table, and what it lets you infer.</p>
-        <p class="prose">ParaScape reprocesses the published record — transcriptomes, proteomes, chromatin, fitness screens, interactions, localisation and structure — under one pipeline, so that measurements from different studies can be read together. On that table it does two things: it groups genes by everything known about them to propose functions for genes that have none, and it lets you pick a gene and see what it is connected to and what it resembles. <i>Plasmodium falciparum</i> is kept alongside for comparison.</p>
+        <p class="lede">Integrative gene annotation and functional inference in <i>Toxoplasma gondii</i>.</p>
+        <p class="prose">ParaScape integrates published transcriptomic, proteomic, epigenomic, genetic fitness, molecular interaction, subcellular localization, and protein structural data into a unified gene-level dataset through a standardized computational pipeline.</p>
+        <p class="prose">The platform uses multidimensional gene profiles to identify functional relationships and predict functions for uncharacterized genes. An interactive gene network enables exploration of gene similarities, functional associations, and supporting experimental evidence.</p>
+        <p class="prose">Data from <i>Plasmodium falciparum</i> are included to facilitate comparative analyses across apicomplexan parasites. Future development will incorporate newly available <i>T. gondii</i> datasets and expand coverage to additional apicomplexan species and their hosts, supporting comparative functional genomics and the investigation of host–parasite interactions.</p>
         <ul class="facts">
           <li>Versión <b>0.0.15.0</b></li>
           <li>Publicada el <b>2026-11-29</b></li>
@@ -130,8 +132,8 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
         </div>
       </div>
       <figure class="sp-map">
-        <picture><source data-theme-dark="" media="(prefers-color-scheme: dark)" srcset="/assets/img/parascape/map.dark.webp" width="640" height="480"><img src="/assets/img/parascape/map.light.webp" width="640" height="480" alt="Mapa de genes de ParaScape: miles de puntos, uno por gen, en grupos de colores, con líneas que van de un gen seleccionado a genes relacionados" fetchpriority="high"></picture>
-        <figcaption>El mapa de genes de <i>T. gondii</i> en los temas oscuro y claro de ParaScape; sigue el tema de esta página. Cada punto es un gen; las líneas unen el gen seleccionado con genes relacionados. Capturas de pantalla del <a href="https://github.com/EinarOlafsson/parascape">repositorio de ParaScape</a> (MIT).</figcaption>
+        <picture><source data-theme-dark="" media="(prefers-color-scheme: dark)" srcset="/assets/img/parascape/map.dark.webp" width="640" height="480"><img src="/assets/img/parascape/map.light.webp" width="640" height="480" alt="ParaScape gene map: 7,687 points, one per gene, with six gene clusters coloured and named" fetchpriority="high"></picture>
+        <figcaption>Gene map of <i>T. gondii</i>: 7,687 genes positioned by UMAP of their integrated profiles. Six clusters are coloured and named after the annotation shared by their known members; all other genes are grey.</figcaption>
       </figure>
     </div>
   </section>
@@ -155,10 +157,11 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
     <div class="wrap">
       <h2 id="sp2-do-h">What you can do with it</h2>
       <ul class="ways sp-tools">
-        <li><b>Look up a gene</b><span>In the <a href="/projects/parascape-network/">gene network</a>, see the gene on the whole-genome map, the genes it connects to, and which measurements support each connection.</span></li>
-        <li><b>Infer what a gene does</b><span>Genes are grouped by everything measured about them, and each group's known members suggest a function, compartment or partner for the ones that have none.</span></li>
-        <li><b>Search around a set of genes</b><span>Name a handful of genes that share a property and get the rest of the genome ranked against them.</span></li>
-        <li><b>Bring your own screen</b><span>In the desktop app, join a gene-level table to the existing evidence; identifiers that cannot be resolved stay visible.</span></li>
+        <li><b>Gene lookup</b><span>The <a href="/projects/parascape-network/">gene network</a> places each gene on a genome-wide map and lists its connections, the evidence supporting each, its predicted structure and its expression.</span></li>
+        <li><b>Label inference</b><span>Genes are clustered on their integrated profiles; unannotated genes are assigned the annotation most common among the known members of their cluster, with a calibrated confidence, for localization, complex, pathway, interaction module, enzyme class, cell-cycle phase and further label sets.</span></li>
+        <li><b>Alternative maps and clusterings</b><span>Over 160 embeddings and 900 clusterings from the method search can be selected; inferences are recomputed for the selected clustering.</span></li>
+        <li><b>Gene-set search</b><span>For a user-defined gene set, maps and clusterings are ranked by how closely the set co-localizes, relative to random genes and to chance.</span></li>
+        <li><b>Integration of new data</b><span>In the desktop application, gene-level tables can be joined to the existing evidence; unresolved identifiers are reported.</span></li>
       </ul>
     </div>
   </section>
@@ -166,12 +169,12 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
     <div class="wrap">
       <h2 id="sp2-trust-h">How far to trust it</h2>
       <ul class="ways sp-tools">
-        <li><b>A confidence on every call</b><span>Each proposed function or location carries a confidence calibrated so that it means what it says: calls at 0.8 are right about 80 % of the time.</span></li>
-        <li><b>Tested on genes it has not seen</b><span>Whole gene families are held out while methods are chosen, so performance is measured on genes no method was tuned on.</span></li>
-        <li><b>Against chance</b><span>Every result is compared with the same analysis on shuffled labels or shuffled genes, and a search that does not beat it is reported as weak, not left out.</span></li>
-        <li><b>Missing is not zero</b><span>A measurement nobody made is shown as not measured, never as a negative result.</span></li>
+        <li><b>Calibrated confidence</b><span>Each inferred annotation carries a confidence calibrated on known genes withheld from the calculation: calls with a confidence of 0.8 were correct for approximately 80 % of withheld genes.</span></li>
+        <li><b>Held-out evaluation</b><span>Entire gene families are withheld during method selection, and performance is reported on these genes only.</span></li>
+        <li><b>Comparison with chance</b><span>Each result is compared with the same analysis on shuffled labels or genes; results that do not exceed this baseline are reported as such.</span></li>
+        <li><b>Missing values</b><span>Measurements that were not made are recorded as missing, not as negative results.</span></li>
       </ul>
-      <p class="note sp-note">Nearness on the map and a high search score help you choose candidates; neither is experimental validation.</p>
+      <p class="note sp-note">Map proximity, inferred annotations and search scores prioritize candidates for experimental testing; they are not experimental validation.</p>
     </div>
   </section>
   </div>
@@ -200,7 +203,7 @@ parascape</code></pre>
   <section id="about" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
     <div class="wrap">
       <h2>About ParaScape</h2>
-      <p class="prose">ParaScape is built to answer one question for any <i>Toxoplasma gondii</i> gene: given everything that has been measured about it, and about every other gene, what can be said about what it does? It gathers the published record, reprocesses the quantitative parts of it under one pipeline so that studies can be compared, and puts the result in front of you in two ways: a gene network to browse, and predictions with a stated confidence.</p>
+      <p class="prose">ParaScape addresses the function of <i>Toxoplasma gondii</i> genes from the combined published record. Quantitative datasets are reprocessed from raw data under a single pipeline so that studies can be compared; the resulting gene profiles are used to relate genes to one another and to infer annotations, each with a calibrated confidence. Results are available through an interactive gene network and the ParaScape desktop application.</p>
       <p class="prose">A paper describing ParaScape is in preparation. Until it is out, the methods below are a working draft and the figures are not yet shown here. ParaScape is developed by Einar Olafsson; questions, corrections and missing datasets are welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
       <ul class="ways sp-tools sp2-docs">
         <li><div class="sp2-doc sp2-soon" id="sp2-doc-methods"><b>Methods</b> <em class="sp2-tag">coming shortly</em><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></div></li>
