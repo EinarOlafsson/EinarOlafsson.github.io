@@ -169,3 +169,5 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-et{cursor:default}
 .nv-chk{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--text);margin-top:8px}
 .nv-chk input{accent-color:var(--accent)}
+/* phones: a wider, invisible touch area for the card edge, which is swiped to open and close the card */
+@media (max-width:700px){.nv-rule::after{content:"";position:absolute;top:0;bottom:0;left:-14px;right:-8px}}
