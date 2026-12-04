@@ -171,3 +171,12 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-chk input{accent-color:var(--accent)}
 /* phones: a wider, invisible touch area for the card edge, which is swiped to open and close the card */
 @media (max-width:700px){.nv-rule::after{content:"";position:absolute;top:0;bottom:0;left:-14px;right:-8px}}
+.nv-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px}
+/* help panel, bottom left above the zoom buttons; hover devices only */
+.nv-help{position:absolute;left:max(var(--s2),env(safe-area-inset-left,0px));bottom:150px;z-index:3;width:min(330px,calc(100% - 2*var(--s2)));
+  padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:.74rem;line-height:1.45;color:var(--text-dim);display:grid;gap:3px}
+.nv-help b{color:var(--text);font-size:.78rem}
+.nv-help a{color:var(--accent)}
+.nv-help-api{font-size:.7rem}
+@media (hover:none),(max-width:700px){.nv-help{display:none}}

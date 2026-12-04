@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var d=document.documentElement,t=null,p=null,f=null;try{t=localStorage.getItem("theme");p=localStorage.getItem("fx-paused");f=localStorage.getItem("fx-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",t);d.classList.add("js");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-motion");if(p==="1")d.classList.add("fx-paused");d.setAttribute("data-fx",f&&/^[a-z_]{1,24}$/.test(f)?f:"field");})();</script>
+<link rel="preload" href="/assets/fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=fcf992ce72">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/js/fx.js?v=fcf992ce72" defer></script>
+
+
+<title>ParaScape datasets</title>
+<meta name="description" content="Every dataset ParaScape uses: curated tables, the uniformly requantified RNA-seq studies, the re-searched proteomes, chromatin and RIP-seq, each with a link to the data and to the original publication.">
+<style>
+.sp2-tl{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.tabs a[aria-current="page"]{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.tabs .sp2-off{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-size:15px;color:var(--text-dim);opacity:.42;cursor:not-allowed;user-select:none}
+.ds-intro{max-width:70ch}
+.ds-tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s3) 0 var(--s2)}
+.ds-tools input{flex:1;min-width:220px;max-width:420px;font:inherit;font-size:.92rem;padding:9px 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--bg-veil);color:var(--text)}
+.ds-tools input:focus{outline:none;border-color:var(--accent)}
+.ds-count{font-size:.85rem;color:var(--text-dim)}
+.ds-sec{margin-top:var(--s5)}
+.ds-sec h2{margin-bottom:6px}
+.ds-sec .note{margin:0 0 var(--s2);max-width:75ch}
+.ds-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-veil)}
+.ds-wrap table{font-size:.86rem;min-width:640px}
+.ds-wrap th{text-align:left;font-weight:400;color:var(--text-dim);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+.ds-wrap td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ds-wrap tr:last-child td{border-bottom:0}
+.ds-wrap td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.8rem}
+.ds-wrap code{font-family:var(--mono);font-size:.8rem}
+.ds-pm a{white-space:nowrap}
+.ds-none{color:var(--text-dim);font-size:.8rem}
+</style>
+</head>
+<body data-page="parascape-datasets">
+<a class="skip" href="#main">Skip to content</a>
+<div class="fx-css" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span>Home</span></a>
+    <nav class="nav" aria-label="Projects">
+      <a href="/projects/spacr/" data-nav="spacr" data-langs="de es fr hi is ko pt sv zh-CN">spaCR</a>
+      <a href="/projects/parascape/" data-nav="parascape">ParaScape</a>
+      <a href="/projects/timepose/" data-nav="timepose">Timepose</a>
+      <a href="/projects/cellect/" data-nav="cellect">Cellect</a>
+      <a href="/#about" data-nav="about">About</a>
+    </nav>
+    <div class="tools">
+
+      <button class="icon-btn" id="fx-toggle" type="button" aria-pressed="false" aria-label="Pause background animation" title="Pause background animation">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <span class="label">Pause</span>
+      </button>
+      <details class="fx-pick" data-fx-menu>
+        <summary class="icon-btn" title="Background"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><circle cx="3" cy="3" r="1.2"/><circle cx="8" cy="3" r="1.2"/><circle cx="13" cy="3" r="1.2"/><circle cx="3" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.9"/><circle cx="13" cy="8" r="1.2"/><circle cx="3" cy="13" r="1.2"/><circle cx="8" cy="13" r="1.2"/><circle cx="13" cy="13" r="1.2"/></svg><span class="label">Background</span></summary>
+        <ul aria-label="Background">
+          <li><button type="button" data-fx-theme="field" aria-pressed="true">spaCR field</button></li>
+          <li><button type="button" data-fx-theme="advection" aria-pressed="false">spaCR advection</button></li>
+          <li><button type="button" data-fx-theme="field_phenomena" aria-pressed="false">spaCR field phenomena</button></li>
+          <li><button type="button" data-fx-theme="waves" aria-pressed="false">spaCR waves</button></li>
+          <li><button type="button" data-fx-theme="blobs" aria-pressed="false">spaCR blobs</button></li>
+          <li><button type="button" data-fx-theme="stratified" aria-pressed="false">spaCR stratified</button></li>
+          <li><button type="button" data-fx-theme="growth" aria-pressed="false">spaCR growth</button></li>
+        </ul>
+      </details>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5v11a5.5 5.5 0 0 1 0-11z"/></svg>
+        <span class="label">Theme</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <nav class="tabs" aria-label="ParaScape sections">
+      <div class="sp2-tl">
+        <a href="/projects/parascape/#overview"><span>Overview</span></a>
+        <a href="/projects/parascape-network/"><span><i>T. gondii</i> network</span></a>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Cryptosporidium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>T. gondii</i> host network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> host network</span></span>
+        <a href="/projects/parascape/#about" aria-current="page"><span>About</span></a>
+        <a href="/projects/parascape/#install"><span>Install and cite</span></a>
+      </div>
+    </nav>
+  </div>
+</div>
+<main id="main">
+  <section>
+    <div class="wrap">
+      <p class="kicker">ParaScape · About</p>
+      <h1>Datasets</h1>
+      <p class="lede ds-intro">Every dataset ParaScape uses, with a link to the data and to the original publication.</p>
+      <p class="prose ds-intro">Quantitative data are reprocessed from their raw files under one pipeline; annotation,
+        localisation tables and published screens are taken from their sources as they are. A study with no publication
+        listed has no linked paper in PubMed, PRIDE or our GEO catalogue — none is guessed. Missing or wrong entries are
+        welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
+      <div class="ds-tools">
+        <input type="search" id="ds-q" placeholder="Filter by accession, title, PMID or organism" aria-label="Filter datasets">
+        <span class="ds-count" id="ds-count">Loading…</span>
+      </div>
+      <div id="ds-body"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Static HTML and CSS. The backgrounds are WebGL ports of the spaCR desktop app's animated themes; choose one under Background. No analytics and no cookies.</p>
+    <p><a href="https://github.com/EinarOlafsson">GitHub</a> · <a href="https://orcid.org/0000-0002-3388-061X">ORCID</a></p>
+
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const URL="/assets/data/parascape_datasets.json";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pm=list=>list&&list.length?'<span class="ds-pm">'+list.map(p=>'<a href="https://pubmed.ncbi.nlm.nih.gov/'+encodeURIComponent(p)+'/" rel="noopener" target="_blank">PMID '+esc(p)+"</a>").join(", ")+"</span>":'<span class="ds-none">no linked publication</span>';
+const acc=(a,u)=>a?(u?'<a href="'+esc(u)+'" rel="noopener" target="_blank"><code>'+esc(a)+"</code></a>":"<code>"+esc(a)+"</code>"):'<span class="ds-none">—</span>';
+const SECS=[
+ ["curated","Curated datasets","Tables, screens, localisation maps and reference data, each described once in ParaScape's dataset registry.",
+  ["Dataset","Kind","Organism","Data","Publication"],
+  r=>[esc(r.name),esc(r.kind),"<i>"+esc(r.organism)+"</i>",acc(r.accession,r.data_url),pm(r.pmids)]],
+ ["rna","RNA-seq studies, requantified","Every run requantified from its raw reads against the same reference genome, with the host genome as a competitive decoy.",
+  ["Study","Title","Runs","Organism","Publication"],
+  r=>[acc(r.accession,r.data_url),esc(r.title)||'<span class="ds-none">—</span>','<span class="num">'+r.runs+"</span>","<i>"+esc(r.organism)+"</i>",pm(r.pmids)]],
+ ["proteomics","Proteomes, re-searched","Every project re-searched from its raw spectra with one engine, one protein database and one quantification.",
+  ["Project","Title","Status","Publication"],
+  r=>[acc(r.accession,r.data_url),esc(r.title),esc(r.status),pm(r.pmids)]],
+ ["chromatin","Chromatin and RNA-binding","ATAC-seq and ChIP-seq realigned and summarised at gene promoters; RIP-seq and MeRIP as enrichment over input.",
+  ["Study","Assay","Publication"],
+  r=>[acc(r.accession,r.data_url),esc(r.assay),pm(r.pmids)]]];
+let D=null;
+function render(q){
+  q=(q||"").trim().toLowerCase();let shown=0,total=0,h="";
+  for(const [k,title,note,cols,row] of SECS){
+    const rows=(D[k]||[]);total+=rows.length;
+    const hit=rows.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));shown+=hit.length;
+    h+='<div class="ds-sec"><h2>'+title+' <span class="ds-count">'+hit.length+(q?" of "+rows.length:"")+"</span></h2><p class=\"note\">"+note+"</p>";
+    if(!hit.length){h+='<p class="ds-none">Nothing matches.</p></div>';continue}
+    h+='<div class="ds-wrap"><table><thead><tr>'+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+
+       hit.map(r=>"<tr>"+row(r).map((c,i)=>"<td"+(cols[i]==="Runs"?' class="num"':"")+">"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div>";
+  }
+  document.getElementById("ds-body").innerHTML=h;
+  document.getElementById("ds-count").textContent=(q?shown+" of ":"")+total+" datasets · "+D.meta.with_pmid+" with a linked publication · listed "+D.meta.built;
+}
+fetch(URL).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{D=d;render("");
+  document.getElementById("ds-q").addEventListener("input",e=>render(e.target.value))})
+ .catch(e=>{document.getElementById("ds-count").textContent="The dataset list could not be loaded ("+e.message+")."});
+})();
+</script>
+</body>
+</html>
