@@ -214,3 +214,6 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-help b{color:var(--text)}
 .nv-help a{color:var(--accent)}
 .nv-help-api{font-size:.7rem}
+/* measurement colour scale */
+.nv-mleg{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:.7rem;color:var(--text-dim);margin-top:8px}
+.nv-mleg i{height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(38,110,190),var(--line) 50%,rgb(208,56,72))}
