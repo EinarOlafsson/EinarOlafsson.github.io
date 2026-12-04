@@ -54,7 +54,9 @@ body.has-gene .nv-status{display:none}
    the way spaCR's side panels collapse. Collapsed, only the rule and the arrow remain. */
 .nv-card{position:absolute;top:0;right:0;bottom:0;z-index:5;width:min(420px,92vw);display:flex;transition:transform .28s ease}
 .nv-card.is-shut{transform:translateX(calc(100% - 14px))}
-.nv-rule{position:relative;width:14px;flex:none}
+.nv-rule{position:relative;width:14px;flex:none;cursor:col-resize;touch-action:none}
+.nv-card.is-shut .nv-rule{cursor:default}
+.nv-rule:hover::before,.nv-rule:focus-visible::before{background:var(--accent);width:2px;left:5.5px}
 .nv-rule::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:1px;background:var(--line-strong)}
 .nv-rule button{position:absolute;top:50%;left:-5px;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
   border:1px solid var(--line-strong);background:var(--surface);color:var(--text-dim);cursor:pointer;display:grid;place-items:center;padding:0}
