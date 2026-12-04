@@ -7,9 +7,10 @@
 <script>(function(){var d=document.documentElement,t=null,p=null,f=null;try{t=localStorage.getItem("theme");p=localStorage.getItem("fx-paused");f=localStorage.getItem("fx-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",t);d.classList.add("js");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-motion");if(p==="1")d.classList.add("fx-paused");d.setAttribute("data-fx",f&&/^[a-z_]{1,24}$/.test(f)?f:"field");})();</script>
 <link rel="preload" href="/assets/fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=fcf992ce72">
+<link rel="stylesheet" href="/assets/css/site.css?v=dbfccbba5e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="/assets/js/fx.js?v=fcf992ce72" defer></script>
+<script src="/assets/js/fx.js?v=dbfccbba5e" defer></script>
+<script src="/assets/js/visits.js?v=dbfccbba5e" defer></script>
 <link rel="alternate" hreflang="en" href="https://einarolafsson.github.io/projects/spacr/">
 <link rel="alternate" hreflang="de" href="https://einarolafsson.github.io/projects/spacr/de/">
 <link rel="alternate" hreflang="es" href="https://einarolafsson.github.io/projects/spacr/es/">
@@ -25,8 +26,8 @@
 
 <title>spaCR: análise espacial de fenótipos em triagens CRISPR-Cas9</title>
 <meta name="description" content="spaCR 1.5.1.7: segmentação, medição de células individuais, classificação, mapeamento de códigos de barras e regressão para triagens CRISPR em pool baseadas em imagens. Fluxo de análise, modelos publicados, resultados da triagem, artigos e instalação.">
-<script type="module" src="/assets/js/mask-generator.js?v=fcf992ce72"></script>
-<script src="/assets/js/volcano.js?v=fcf992ce72" defer></script>
+<script type="module" src="/assets/js/mask-generator.js?v=dbfccbba5e"></script>
+<script src="/assets/js/volcano.js?v=dbfccbba5e" defer></script>
 </head>
 <body data-page="spacr">
 <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -43,6 +44,7 @@
       <a href="#about" data-nav="about">Sobre</a>
     </nav>
     <div class="tools">
+      <span class="visits" id="site-visits" hidden></span>
       <details class="lang" data-lang-menu>
         <summary title="Idioma"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c1.8 1.9 2.6 4 2.6 6.4S9.8 12.5 8 14.4M8 1.6C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.4"/></svg><span class="vh">Idioma: </span><span class="lang-cur">Português</span></summary>
         <ul aria-label="Idioma">
@@ -484,7 +486,7 @@
       </figure>
         </div>
       </div>
-      <figure class="volcano wide" id="ols-volcano" data-volcano="/assets/data/volcano.json?v=fcf992ce72">
+      <figure class="volcano wide" id="ols-volcano" data-volcano="/assets/data/volcano.json?v=dbfccbba5e">
         <h3 id="ols-volcano-title">As quatro placas: efeitos gênicos da regressão OLS do spaCR</h3>
         <div class="volcano-plot" role="region" aria-labelledby="ols-volcano-title" aria-describedby="ols-volcano-hint">
           <p class="volcano-status">Carregando os resultados da regressão…</p>

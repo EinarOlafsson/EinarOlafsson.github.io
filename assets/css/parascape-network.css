@@ -180,3 +180,5 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-help a{color:var(--accent)}
 .nv-help-api{font-size:.7rem}
 @media (hover:none),(max-width:700px){.nv-help{display:none}}
+.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}
+.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}

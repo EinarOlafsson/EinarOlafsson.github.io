@@ -856,3 +856,6 @@ html:not(.js) .fc-front { aspect-ratio: 388 / 252; }
 .mask-fields label{font-size:15px}
 @media(max-width:899px){.mask-app{grid-template-columns:minmax(0,1fr)}.mask-drop{min-height:300px}.mask-family-head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.mask-stage,.mask-controls{padding:var(--s2)}.mask-fields{grid-template-columns:minmax(0,1fr)}.mask-seg{grid-template-columns:1fr}.mask-generator .mask-seg label+label{border-left:0;border-top:1px solid var(--line-strong)}.mask-drop{min-height:260px;padding:var(--s2)}.mask-stats dd{font-size:22px}}
+/* page-view counter in the header */
+.site-header .visits{font-size:.74rem;color:var(--text-dim);white-space:nowrap;font-variant-numeric:tabular-nums;align-self:center;margin-right:4px}
+@media (max-width:760px){.site-header .visits{display:none}}
