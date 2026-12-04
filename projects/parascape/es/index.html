@@ -24,7 +24,18 @@
 <script type="application/json" id="i18n-ui">{"ui.theme_dark":"Cambiar al tema oscuro","ui.theme_light":"Cambiar al tema claro","ui.fx_pause":"Pausar la animación de fondo","ui.fx_resume":"Reanudar la animación de fondo","ui.fx_reduced":"La animación de fondo está desactivada: su sistema solicita movimiento reducido","ui.pause":"Pausar","ui.resume":"Reanudar","ui.copied":"Copiado"}</script>
 
 <title>ParaScape: evidencia génica para Toxoplasma y Plasmodium</title>
-<meta name="description" content="ParaScape 0.0.15.0: una aplicación de escritorio para explorar la evidencia génica en Toxoplasma gondii y Plasmodium falciparum: expresión, cribados de aptitud, localización, características de las proteínas, interacciones y anotaciones de la literatura.">
+<meta name="description" content="ParaScape 0.0.15.0: everything measured about Toxoplasma gondii genes, reprocessed into one table — transcript, protein, chromatin, fitness, interaction, localisation and structure — with a gene network in the browser and calibrated inference of function.">
+<style>
+.sp2-docs{margin-top:var(--s3)}
+.sp2-doc{display:block;text-decoration:none;color:inherit}
+.sp2-doc b{color:var(--accent)}
+.sp2-doc:hover b{text-decoration:underline;text-underline-offset:3px}
+.sp2-links{margin-top:var(--s5)}
+body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
+.sp2-soon b{color:var(--text)}
+.sp2-tag{font-style:normal;font-size:.72rem;color:var(--text-dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.tabs .sp2-off{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-size:15px;color:var(--text-dim);opacity:.42;cursor:not-allowed;user-select:none}
+</style>
 </head>
 <body data-page="parascape">
 <a class="skip" href="#main">Ir al contenido</a>
@@ -32,13 +43,13 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span>Proyectos de microscopía</span></a>
+    <a class="brand" href="/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span>Home</span></a>
     <nav class="nav" aria-label="Proyectos">
       <a href="/projects/spacr/" data-nav="spacr" data-langs="de es fr hi is ko pt sv zh-CN">spaCR</a>
       <a href="/projects/parascape/es/" data-nav="parascape" aria-current="page">ParaScape</a>
       <a href="/projects/timepose/" data-nav="timepose">Timepose</a>
       <a href="/projects/cellect/" data-nav="cellect">Cellect</a>
-      <a href="/#about" data-nav="about">Acerca de</a>
+      <a href="#about" data-nav="about">Acerca de</a>
     </nav>
     <div class="tools">
       <details class="lang" data-lang-menu>
@@ -80,23 +91,40 @@
   </div>
 </header>
 
+<div class="tabbar">
+  <div class="wrap">
+    <nav class="tabs" aria-label="ParaScape sections">
+      <div role="tablist" aria-label="ParaScape sections">
+        <a role="tab" id="tab-overview" href="#overview" aria-controls="overview" aria-selected="true">Overview</a>
+        <a href="/projects/parascape-network/"><span><i>T. gondii</i> network</span></a>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Cryptosporidium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>T. gondii</i> host network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> host network</span></span>
+        <a role="tab" id="tab-about" href="#about" aria-controls="about" aria-selected="false">About</a>
+        <a role="tab" id="tab-install" href="#install" aria-controls="install" aria-selected="false">Install and cite</a>
+      </div>
+    </nav>
+  </div>
+</div>
 <main id="main">
+  <div id="overview" class="panel-sec" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
   <section class="hero sp-hero">
     <div class="wrap grid sp-top">
       <div>
-        <p class="kicker"><span>Aplicación de escritorio (PyQt6)</span> · <span class="nw">MIT</span></p>
+        <p class="kicker"><span>Gene evidence · desktop app · web network</span> · <span class="nw">MIT</span></p>
         <h1>ParaScape</h1>
-        <p class="lede">Evidencia génica para <i>Toxoplasma gondii</i> y <i>Plasmodium falciparum</i> en un solo lugar.</p>
-        <p class="prose">ParaScape reúne expresión, cribados de aptitud, localización, características de las proteínas, interacciones y anotaciones de la literatura. Úselo para consultar un gen, investigar los hits de un cribado, comparar grupos de genes y elegir candidatos para experimentos de seguimiento. Los mapas incluidos contienen 8140 genes de <i>T. gondii</i> y 5720 genes de <i>P. falciparum</i>, que se visualizan por separado.</p>
+        <p class="lede">Everything measured about <i>Toxoplasma gondii</i> genes in one table, and what it lets you infer.</p>
+        <p class="prose">ParaScape reprocesses the published record — transcriptomes, proteomes, chromatin, fitness screens, interactions, localisation and structure — under one pipeline, so that measurements from different studies can be read together. On that table it does two things: it groups genes by everything known about them to propose functions for genes that have none, and it lets you pick a gene and see what it is connected to and what it resembles. <i>Plasmodium falciparum</i> is kept alongside for comparison.</p>
         <ul class="facts">
           <li>Versión <b>0.0.15.0</b></li>
           <li>Publicada el <b>2026-11-29</b></li>
           <li>Python <b>3.12 or newer</b></li>
         </ul>
         <div class="btns">
-          <a class="btn primary" href="#install">Instalar</a>
+          <a class="btn primary" href="/projects/parascape-network/">Open the gene network</a>
+          <a class="btn" href="#install">Instalar</a>
           <a class="btn" href="https://einarolafsson.github.io/parascape/guide.html">Guía del usuario</a>
-          <a class="btn" href="/projects/parascape/network/">Gene network</a>
           <a class="btn" href="https://github.com/EinarOlafsson/parascape">Código fuente</a>
           <a class="btn" href="https://pypi.org/project/parascape/0.0.15.0/">PyPI</a>
         </div>
@@ -107,34 +135,47 @@
       </figure>
     </div>
   </section>
-
-  <section class="sp-sec" aria-labelledby="sp-does-h">
+  <section class="sp-sec" aria-labelledby="sp2-data-h">
     <div class="wrap">
-      <h2 id="sp-does-h">Qué hace</h2>
+      <h2 id="sp2-data-h">What it brings together</h2>
       <ul class="ways sp-tools">
-        <li><b>Explorar un gen</b><span>Busca en identificadores, símbolos y descripciones y, a continuación, muestra la evidencia de las fuentes.</span></li>
-        <li><b>Predecir un rasgo</b><span>Compara las predicciones en datos reservados antes de hacer asignaciones para genes sin etiqueta, y mantiene los genes relacionados en el mismo grupo de evaluación.</span></li>
-        <li><b>Comparar un cribado</b><span>Une un CSV o TSV a nivel de gen con la evidencia existente y mantiene visibles los identificadores no resueltos.</span></li>
-        <li><b>39 estrategias</b><span>Formas con nombre de convertir los datos combinados en una afirmación, cada una con una guía y una autoprueba con datos permutados.</span></li>
+        <li><b>Transcript</b><span>Nearly 2,800 public RNA-seq runs, every one requantified from its raw reads against the same reference.</span></li>
+        <li><b>Protein</b><span>Public proteomes re-searched from their raw spectra with one engine, database and quantification.</span></li>
+        <li><b>Translation</b><span>Ribosome profiling, for what is being made as well as what is transcribed.</span></li>
+        <li><b>Chromatin</b><span>ATAC-seq and ChIP-seq, realigned and summarised at each gene's promoter.</span></li>
+        <li><b>Fitness</b><span>Genome-wide CRISPR screens in culture and in mice.</span></li>
+        <li><b>Interaction</b><span>Crosslinking mass spectrometry, immunoprecipitations and pull-downs, the reprocessed ones included.</span></li>
+        <li><b>Localisation and structure</b><span>hyperLOPIT, signal peptides and membrane topology, and a predicted structure for most proteins, among them large ones folded in pieces and reassembled.</span></li>
+        <li><b>Conservation</b><span>Orthologues across apicomplexans, and how much each gene varies between <i>Toxoplasma</i> strains.</span></li>
       </ul>
-      <p class="note sp-note">Las posiciones en el mapa proceden de un embedding de características seleccionadas: los genes cercanos tienen entradas similares, lo cual por sí solo no demuestra una función compartida ni una interacción física. Las puntuaciones de búsqueda ayudan a priorizar candidatos; no son una validación experimental. Las tablas y los grafos de genes se incluyen en el paquete y funcionan sin conexión; 130 conjuntos de datos registrados figuran con sus fuentes en el <a href="https://github.com/EinarOlafsson/parascape/blob/main/docs/datasets.md">catálogo de conjuntos de datos</a>.</p>
+      <p class="note sp-note">Reprocessing from raw data is what makes studies comparable: values deposited by each study come from each study's own pipeline, and differences between studies would otherwise be indistinguishable from differences in processing. Annotation, orthology and published screens are taken from their sources as they are. Every dataset is listed with its source and citation in the <a href="https://github.com/EinarOlafsson/parascape/blob/main/docs/datasets.md">dataset catalogue</a>, and the data are on <a href="https://huggingface.co/datasets/einarolafsson/parascape-data">Hugging Face</a>.</p>
     </div>
   </section>
-
-  <section class="sp-sec" aria-labelledby="sp-screen-h">
+  <section class="sp-sec" aria-labelledby="sp2-do-h">
     <div class="wrap">
-      <h2 id="sp-screen-h">Explorar un cribado</h2>
-      <ol class="sp-steps">
-        <li>Elija el organismo en File → Species.</li>
-        <li>Busque un ID de gen. Para <i>T. gondii</i>, File → Import data añade los resultados de su cribado.</li>
-        <li>Coloree y filtre el mapa según las mediciones que desee comparar.</li>
-        <li>Haga clic en un gen para leer su evidencia e inspeccionar cada tipo de relación por separado.</li>
-        <li>Seleccione un grupo con un lazo o un pincel y, a continuación, exporte la lista de genes para el seguimiento.</li>
-      </ol>
+      <h2 id="sp2-do-h">What you can do with it</h2>
+      <ul class="ways sp-tools">
+        <li><b>Look up a gene</b><span>In the <a href="/projects/parascape-network/">gene network</a>, see the gene on the whole-genome map, the genes it connects to, and which measurements support each connection.</span></li>
+        <li><b>Infer what a gene does</b><span>Genes are grouped by everything measured about them, and each group's known members suggest a function, compartment or partner for the ones that have none.</span></li>
+        <li><b>Search around a set of genes</b><span>Name a handful of genes that share a property and get the rest of the genome ranked against them.</span></li>
+        <li><b>Bring your own screen</b><span>In the desktop app, join a gene-level table to the existing evidence; identifiers that cannot be resolved stay visible.</span></li>
+      </ul>
     </div>
   </section>
-
-  <section id="install" class="sp-sec" aria-labelledby="sp-install-h" tabindex="-1">
+  <section class="sp-sec" aria-labelledby="sp2-trust-h">
+    <div class="wrap">
+      <h2 id="sp2-trust-h">How far to trust it</h2>
+      <ul class="ways sp-tools">
+        <li><b>A confidence on every call</b><span>Each proposed function or location carries a confidence calibrated so that it means what it says: calls at 0.8 are right about 80 % of the time.</span></li>
+        <li><b>Tested on genes it has not seen</b><span>Whole gene families are held out while methods are chosen, so performance is measured on genes no method was tuned on.</span></li>
+        <li><b>Against chance</b><span>Every result is compared with the same analysis on shuffled labels or shuffled genes, and a search that does not beat it is reported as weak, not left out.</span></li>
+        <li><b>Missing is not zero</b><span>A measurement nobody made is shown as not measured, never as a negative result.</span></li>
+      </ul>
+      <p class="note sp-note">Nearness on the map and a high search score help you choose candidates; neither is experimental validation.</p>
+    </div>
+  </section>
+  </div>
+  <section id="install" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-install" tabindex="-1">
     <div class="wrap">
       <h2 id="sp-install-h">Instalar ParaScape 0.0.15.0</h2>
       <div class="grid two">
@@ -156,19 +197,31 @@ parascape</code></pre>
     </div>
   </section>
 
-  <section class="sp-sec" aria-labelledby="sp-links-h">
+  <section id="about" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
+    <div class="wrap">
+      <h2>About ParaScape</h2>
+      <p class="prose">ParaScape is built to answer one question for any <i>Toxoplasma gondii</i> gene: given everything that has been measured about it, and about every other gene, what can be said about what it does? It gathers the published record, reprocesses the quantitative parts of it under one pipeline so that studies can be compared, and puts the result in front of you in two ways: a gene network to browse, and predictions with a stated confidence.</p>
+      <p class="prose">A paper describing ParaScape is in preparation. Until it is out, the methods below are a working draft and the figures are not yet shown here. ParaScape is developed by Einar Olafsson; questions, corrections and missing datasets are welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
+      <ul class="ways sp-tools sp2-docs">
+        <li><div class="sp2-doc sp2-soon" id="sp2-doc-methods"><b>Methods</b> <em class="sp2-tag">coming shortly</em><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></div></li>
+        <li><div class="sp2-doc sp2-soon" id="sp2-doc-datasets"><b>Datasets</b> <em class="sp2-tag">coming shortly</em><span>Every dataset ParaScape uses, with a link to the data and to the original publication.</span></div></li>
+      </ul>
+    </div>
+  <div class="sp2-links" aria-labelledby="sp-links-h">
     <div class="wrap">
       <h2 id="sp-links-h">Enlaces y licencia</h2>
       <ul class="links">
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape"><b>Código fuente</b><span>Repositorio de GitHub, incidencias y versiones.</span></a></li>
         <li><a class="row" href="https://pypi.org/project/parascape/0.0.15.0/"><b>PyPI</b><span>El paquete parascape.</span></a></li>
         <li><a class="row" href="https://einarolafsson.github.io/parascape/"><b>Documentación</b><span>Guía del usuario, API de Python y una introducción de 40 diapositivas.</span></a></li>
-        <li><a class="row" href="/projects/parascape/network/"><b>Gene network</b><span>Follow a gene to its partners in the browser, and see which measurements support each link.</span></a></li>
+        <li><a class="row" href="https://huggingface.co/datasets/einarolafsson/parascape-data"><b>Data</b><span>The reprocessed data, on Hugging Face.</span></a></li>
+        <li><a class="row" href="/projects/parascape-network/"><b>Gene network</b><span>Follow a gene to its partners in the browser, and see which measurements support each link.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/CHANGELOG.md"><b>Cambios</b><span>Qué cambió en cada versión.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/CITATION.cff"><b>Citar</b><span>Cite ParaScape y las fuentes originales de los conjuntos de datos que utilice.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/LICENSE"><b>Licencia MIT</b><span>Para el código fuente; los conjuntos de datos de origen y las ilustraciones de terceros mantienen sus propias licencias.</span></a></li>
       </ul>
     </div>
+  </div>
   </section>
 </main>
 <footer class="site-footer">

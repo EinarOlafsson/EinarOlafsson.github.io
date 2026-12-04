@@ -24,7 +24,18 @@
 <script type="application/json" id="i18n-ui">{"ui.theme_dark":"어두운 테마로 전환","ui.theme_light":"밝은 테마로 전환","ui.fx_pause":"배경 애니메이션 일시 정지","ui.fx_resume":"배경 애니메이션 재개","ui.fx_reduced":"배경 애니메이션이 꺼져 있습니다: 시스템에서 동작 줄이기를 요청합니다","ui.pause":"일시 정지","ui.resume":"재개","ui.copied":"복사됨"}</script>
 
 <title>ParaScape: Toxoplasma 및 Plasmodium 유전자 근거</title>
-<meta name="description" content="ParaScape 0.0.15.0: Toxoplasma gondii와 Plasmodium falciparum의 유전자 근거를 탐색하는 데스크톱 애플리케이션: 발현, 적합도 스크린, 국재, 단백질 특징, 상호작용 및 문헌 주석.">
+<meta name="description" content="ParaScape 0.0.15.0: everything measured about Toxoplasma gondii genes, reprocessed into one table — transcript, protein, chromatin, fitness, interaction, localisation and structure — with a gene network in the browser and calibrated inference of function.">
+<style>
+.sp2-docs{margin-top:var(--s3)}
+.sp2-doc{display:block;text-decoration:none;color:inherit}
+.sp2-doc b{color:var(--accent)}
+.sp2-doc:hover b{text-decoration:underline;text-underline-offset:3px}
+.sp2-links{margin-top:var(--s5)}
+body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
+.sp2-soon b{color:var(--text)}
+.sp2-tag{font-style:normal;font-size:.72rem;color:var(--text-dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.tabs .sp2-off{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-size:15px;color:var(--text-dim);opacity:.42;cursor:not-allowed;user-select:none}
+</style>
 </head>
 <body data-page="parascape">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -32,13 +43,13 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span>현미경 프로젝트</span></a>
+    <a class="brand" href="/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span>Home</span></a>
     <nav class="nav" aria-label="프로젝트">
       <a href="/projects/spacr/" data-nav="spacr" data-langs="de es fr hi is ko pt sv zh-CN">spaCR</a>
       <a href="/projects/parascape/ko/" data-nav="parascape" aria-current="page">ParaScape</a>
       <a href="/projects/timepose/" data-nav="timepose">Timepose</a>
       <a href="/projects/cellect/" data-nav="cellect">Cellect</a>
-      <a href="/#about" data-nav="about">소개</a>
+      <a href="#about" data-nav="about">소개</a>
     </nav>
     <div class="tools">
       <details class="lang" data-lang-menu>
@@ -80,23 +91,40 @@
   </div>
 </header>
 
+<div class="tabbar">
+  <div class="wrap">
+    <nav class="tabs" aria-label="ParaScape sections">
+      <div role="tablist" aria-label="ParaScape sections">
+        <a role="tab" id="tab-overview" href="#overview" aria-controls="overview" aria-selected="true">Overview</a>
+        <a href="/projects/parascape-network/"><span><i>T. gondii</i> network</span></a>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Cryptosporidium</i> spp. network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>T. gondii</i> host network</span></span>
+        <span class="sp2-off" aria-disabled="true" title="Not available yet"><span><i>Plasmodium</i> host network</span></span>
+        <a role="tab" id="tab-about" href="#about" aria-controls="about" aria-selected="false">About</a>
+        <a role="tab" id="tab-install" href="#install" aria-controls="install" aria-selected="false">Install and cite</a>
+      </div>
+    </nav>
+  </div>
+</div>
 <main id="main">
+  <div id="overview" class="panel-sec" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
   <section class="hero sp-hero">
     <div class="wrap grid sp-top">
       <div>
-        <p class="kicker"><span>데스크톱 애플리케이션(PyQt6)</span> · <span class="nw">MIT</span></p>
+        <p class="kicker"><span>Gene evidence · desktop app · web network</span> · <span class="nw">MIT</span></p>
         <h1>ParaScape</h1>
-        <p class="lede"><i>Toxoplasma gondii</i>와 <i>Plasmodium falciparum</i>의 유전자 근거를 한곳에서.</p>
-        <p class="prose">ParaScape는 발현, 적합도 스크린, 국재, 단백질 특징, 상호작용 및 문헌 주석을 한데 모읍니다. 유전자 조회, 스크린 히트 조사, 유전자 그룹 비교, 후속 실험 후보 선정에 사용할 수 있습니다. 함께 제공되는 맵에는 <i>T. gondii</i> 유전자 8,140개와 <i>P. falciparum</i> 유전자 5,720개가 있으며, 각각 따로 표시됩니다.</p>
+        <p class="lede">Everything measured about <i>Toxoplasma gondii</i> genes in one table, and what it lets you infer.</p>
+        <p class="prose">ParaScape reprocesses the published record — transcriptomes, proteomes, chromatin, fitness screens, interactions, localisation and structure — under one pipeline, so that measurements from different studies can be read together. On that table it does two things: it groups genes by everything known about them to propose functions for genes that have none, and it lets you pick a gene and see what it is connected to and what it resembles. <i>Plasmodium falciparum</i> is kept alongside for comparison.</p>
         <ul class="facts">
           <li>버전 <b>0.0.15.0</b></li>
           <li>출시 <b>2026-11-29</b></li>
           <li>Python <b>3.12 or newer</b></li>
         </ul>
         <div class="btns">
-          <a class="btn primary" href="#install">설치</a>
+          <a class="btn primary" href="/projects/parascape-network/">Open the gene network</a>
+          <a class="btn" href="#install">설치</a>
           <a class="btn" href="https://einarolafsson.github.io/parascape/guide.html">사용자 가이드</a>
-          <a class="btn" href="/projects/parascape/network/">Gene network</a>
           <a class="btn" href="https://github.com/EinarOlafsson/parascape">소스 코드</a>
           <a class="btn" href="https://pypi.org/project/parascape/0.0.15.0/">PyPI</a>
         </div>
@@ -107,34 +135,47 @@
       </figure>
     </div>
   </section>
-
-  <section class="sp-sec" aria-labelledby="sp-does-h">
+  <section class="sp-sec" aria-labelledby="sp2-data-h">
     <div class="wrap">
-      <h2 id="sp-does-h">기능</h2>
+      <h2 id="sp2-data-h">What it brings together</h2>
       <ul class="ways sp-tools">
-        <li><b>유전자 탐색</b><span>식별자, 기호 및 설명을 검색한 다음 출처 근거를 보여 줍니다.</span></li>
-        <li><b>형질 예측</b><span>레이블이 없는 유전자를 판정하기 전에 보류(held-out) 예측을 비교하며, 관련 유전자는 같은 평가 그룹에 유지합니다.</span></li>
-        <li><b>스크린 비교</b><span>유전자 수준 CSV 또는 TSV를 기존 근거와 결합하고, 확인되지 않은 식별자도 계속 표시합니다.</span></li>
-        <li><b>39가지 전략</b><span>결합된 데이터를 하나의 주장으로 만드는 이름 붙은 방법으로, 각각 가이드와 셔플된 데이터에 대한 자체 검정이 있습니다.</span></li>
+        <li><b>Transcript</b><span>Nearly 2,800 public RNA-seq runs, every one requantified from its raw reads against the same reference.</span></li>
+        <li><b>Protein</b><span>Public proteomes re-searched from their raw spectra with one engine, database and quantification.</span></li>
+        <li><b>Translation</b><span>Ribosome profiling, for what is being made as well as what is transcribed.</span></li>
+        <li><b>Chromatin</b><span>ATAC-seq and ChIP-seq, realigned and summarised at each gene's promoter.</span></li>
+        <li><b>Fitness</b><span>Genome-wide CRISPR screens in culture and in mice.</span></li>
+        <li><b>Interaction</b><span>Crosslinking mass spectrometry, immunoprecipitations and pull-downs, the reprocessed ones included.</span></li>
+        <li><b>Localisation and structure</b><span>hyperLOPIT, signal peptides and membrane topology, and a predicted structure for most proteins, among them large ones folded in pieces and reassembled.</span></li>
+        <li><b>Conservation</b><span>Orthologues across apicomplexans, and how much each gene varies between <i>Toxoplasma</i> strains.</span></li>
       </ul>
-      <p class="note sp-note">맵의 위치는 선택된 특징의 임베딩에서 나옵니다. 가까이 있는 유전자는 입력이 비슷하지만, 그것만으로 기능 공유나 물리적 상호작용을 보여 주지는 않습니다. 검색 점수는 후보의 우선순위를 정하는 데 도움이 되지만 실험적 검증은 아닙니다. 유전자 표와 그래프는 패키지에 포함되어 오프라인으로 작동하며, 등록된 데이터 세트 130개가 출처와 함께 <a href="https://github.com/EinarOlafsson/parascape/blob/main/docs/datasets.md">데이터 세트 카탈로그</a>에 나열되어 있습니다.</p>
+      <p class="note sp-note">Reprocessing from raw data is what makes studies comparable: values deposited by each study come from each study's own pipeline, and differences between studies would otherwise be indistinguishable from differences in processing. Annotation, orthology and published screens are taken from their sources as they are. Every dataset is listed with its source and citation in the <a href="https://github.com/EinarOlafsson/parascape/blob/main/docs/datasets.md">dataset catalogue</a>, and the data are on <a href="https://huggingface.co/datasets/einarolafsson/parascape-data">Hugging Face</a>.</p>
     </div>
   </section>
-
-  <section class="sp-sec" aria-labelledby="sp-screen-h">
+  <section class="sp-sec" aria-labelledby="sp2-do-h">
     <div class="wrap">
-      <h2 id="sp-screen-h">스크린 탐색</h2>
-      <ol class="sp-steps">
-        <li>File → Species에서 생물종을 선택합니다.</li>
-        <li>유전자 ID를 검색합니다. <i>T. gondii</i>의 경우 File → Import data로 스크린 결과를 추가합니다.</li>
-        <li>비교할 측정값에 따라 맵을 색칠하고 필터링합니다.</li>
-        <li>유전자를 클릭해 근거를 읽고, 관계 유형별로 따로 살펴봅니다.</li>
-        <li>올가미나 브러시로 그룹을 선택한 다음, 후속 작업을 위해 유전자 목록을 내보냅니다.</li>
-      </ol>
+      <h2 id="sp2-do-h">What you can do with it</h2>
+      <ul class="ways sp-tools">
+        <li><b>Look up a gene</b><span>In the <a href="/projects/parascape-network/">gene network</a>, see the gene on the whole-genome map, the genes it connects to, and which measurements support each connection.</span></li>
+        <li><b>Infer what a gene does</b><span>Genes are grouped by everything measured about them, and each group's known members suggest a function, compartment or partner for the ones that have none.</span></li>
+        <li><b>Search around a set of genes</b><span>Name a handful of genes that share a property and get the rest of the genome ranked against them.</span></li>
+        <li><b>Bring your own screen</b><span>In the desktop app, join a gene-level table to the existing evidence; identifiers that cannot be resolved stay visible.</span></li>
+      </ul>
     </div>
   </section>
-
-  <section id="install" class="sp-sec" aria-labelledby="sp-install-h" tabindex="-1">
+  <section class="sp-sec" aria-labelledby="sp2-trust-h">
+    <div class="wrap">
+      <h2 id="sp2-trust-h">How far to trust it</h2>
+      <ul class="ways sp-tools">
+        <li><b>A confidence on every call</b><span>Each proposed function or location carries a confidence calibrated so that it means what it says: calls at 0.8 are right about 80 % of the time.</span></li>
+        <li><b>Tested on genes it has not seen</b><span>Whole gene families are held out while methods are chosen, so performance is measured on genes no method was tuned on.</span></li>
+        <li><b>Against chance</b><span>Every result is compared with the same analysis on shuffled labels or shuffled genes, and a search that does not beat it is reported as weak, not left out.</span></li>
+        <li><b>Missing is not zero</b><span>A measurement nobody made is shown as not measured, never as a negative result.</span></li>
+      </ul>
+      <p class="note sp-note">Nearness on the map and a high search score help you choose candidates; neither is experimental validation.</p>
+    </div>
+  </section>
+  </div>
+  <section id="install" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-install" tabindex="-1">
     <div class="wrap">
       <h2 id="sp-install-h">ParaScape 0.0.15.0 설치</h2>
       <div class="grid two">
@@ -156,19 +197,31 @@ parascape</code></pre>
     </div>
   </section>
 
-  <section class="sp-sec" aria-labelledby="sp-links-h">
+  <section id="about" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
+    <div class="wrap">
+      <h2>About ParaScape</h2>
+      <p class="prose">ParaScape is built to answer one question for any <i>Toxoplasma gondii</i> gene: given everything that has been measured about it, and about every other gene, what can be said about what it does? It gathers the published record, reprocesses the quantitative parts of it under one pipeline so that studies can be compared, and puts the result in front of you in two ways: a gene network to browse, and predictions with a stated confidence.</p>
+      <p class="prose">A paper describing ParaScape is in preparation. Until it is out, the methods below are a working draft and the figures are not yet shown here. ParaScape is developed by Einar Olafsson; questions, corrections and missing datasets are welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
+      <ul class="ways sp-tools sp2-docs">
+        <li><div class="sp2-doc sp2-soon" id="sp2-doc-methods"><b>Methods</b> <em class="sp2-tag">coming shortly</em><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></div></li>
+        <li><div class="sp2-doc sp2-soon" id="sp2-doc-datasets"><b>Datasets</b> <em class="sp2-tag">coming shortly</em><span>Every dataset ParaScape uses, with a link to the data and to the original publication.</span></div></li>
+      </ul>
+    </div>
+  <div class="sp2-links" aria-labelledby="sp-links-h">
     <div class="wrap">
       <h2 id="sp-links-h">링크 및 라이선스</h2>
       <ul class="links">
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape"><b>소스 코드</b><span>GitHub 저장소, 이슈 및 릴리스.</span></a></li>
         <li><a class="row" href="https://pypi.org/project/parascape/0.0.15.0/"><b>PyPI</b><span>parascape 패키지.</span></a></li>
         <li><a class="row" href="https://einarolafsson.github.io/parascape/"><b>문서</b><span>사용자 가이드, Python API 및 40장 분량의 소개 슬라이드.</span></a></li>
-        <li><a class="row" href="/projects/parascape/network/"><b>Gene network</b><span>Follow a gene to its partners in the browser, and see which measurements support each link.</span></a></li>
+        <li><a class="row" href="https://huggingface.co/datasets/einarolafsson/parascape-data"><b>Data</b><span>The reprocessed data, on Hugging Face.</span></a></li>
+        <li><a class="row" href="/projects/parascape-network/"><b>Gene network</b><span>Follow a gene to its partners in the browser, and see which measurements support each link.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/CHANGELOG.md"><b>변경 사항</b><span>각 릴리스의 변경 내용.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/CITATION.cff"><b>인용</b><span>ParaScape와 사용한 데이터 세트의 원 출처를 인용하십시오.</span></a></li>
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape/blob/main/LICENSE"><b>MIT 라이선스</b><span>소스 코드에 적용되며, 원본 데이터 세트와 제3자 아트워크는 각자의 라이선스를 따릅니다.</span></a></li>
       </ul>
     </div>
+  </div>
   </section>
 </main>
 <footer class="site-footer">

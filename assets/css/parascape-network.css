@@ -1,0 +1,110 @@
+/* ParaScape network page (protected/parascape-network). Kept here, public, rather than inline in the
+   protected page: the build's leak check treats every word of 8+ letters in a protected page's text as
+   protected-only and fails if it appears in any public file -- and CSS property names (aspect-ratio,
+   backdrop-filter, ...) are also in site.css. Layout reveals nothing; the page and its data stay sealed. */
+/* Two states. Landing: one search field in the middle of the page, over the site background.
+   Gene: the whole-genome map fills the window below the header, the gene card sits on the right.
+   Everything else (type, colour, theme, background, header, footer) comes from site.css. */
+.nv-search{position:relative;margin:var(--s4) auto 0;text-align:left}
+.nv-search input{width:100%;font:inherit;font-size:1.05rem;padding:15px 18px 15px 46px;border:1px solid var(--line-strong);
+  border-radius:999px;background:var(--bg-veil);color:var(--text);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nv-search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.nv-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-dim);pointer-events:none}
+.nv-hits{list-style:none;margin:10px 0 0;padding:6px;background:var(--bg-veil);border:1px solid var(--line);border-radius:14px;
+  max-height:min(52vh,420px);overflow-y:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nv-hits:empty{display:none}
+.nv-hit{width:100%;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;background:none;border:0;border-radius:9px;
+  padding:9px 12px;cursor:pointer;color:var(--text);font:inherit}
+.nv-hit:hover,.nv-hit[aria-selected="true"]{background:var(--code-bg)}
+.nv-hit b{font-weight:400}
+.nv-hit code{font-family:var(--mono);font-size:.78rem;color:var(--text-dim);align-self:center}
+.nv-hit span{grid-column:1/-1;font-size:.82rem;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Below the site header (64 px) and the ParaScape tab bar (49 px). */
+.nv-stage{position:relative;height:calc(100dvh - 113px);overflow:hidden}
+.sp2-tl{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.tabs a[aria-current="page"]{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.tabs .sp2-off{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-size:15px;color:var(--text-dim);opacity:.42;cursor:not-allowed;user-select:none}
+/* A rounded window between the site's animated background and the network, so a busy background can be
+   damped or blocked. Opacity is the visitor's choice (slider), 60 % by default, remembered per browser. */
+.nv-veil{position:absolute;inset:10px;border-radius:16px;background:var(--bg);opacity:var(--veil,.6);
+  border:1px solid var(--line);pointer-events:none;z-index:0;transition:opacity .15s ease}
+#nv-map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:1}
+.nv-backdrop{position:absolute;left:calc(max(var(--s2),env(safe-area-inset-left,0px)) + 44px);bottom:var(--s2);z-index:3;
+  display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg-veil);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.74rem;color:var(--text-dim)}
+.nv-backdrop input{width:110px;accent-color:var(--accent)}
+.nv-backdrop output{font-family:var(--mono);min-width:3.2em;text-align:right}
+#nv-map.is-drag{cursor:grabbing}
+.nv-top{position:absolute;top:var(--s2);left:max(var(--s2),env(safe-area-inset-left,0px));z-index:3;width:min(340px,calc(100% - 2*var(--s2)))}
+.nv-top .nv-search{margin:0}
+.nv-status{margin:8px 4px 0;font-size:.76rem;color:var(--text-dim)}
+body:not(.has-gene) .nv-card{display:none}
+body.has-gene .nv-status{display:none}
+.nv-top .nv-search input{font-size:.92rem;padding:10px 14px 10px 38px}
+.nv-top .nv-search svg{left:13px;width:15px;height:15px}
+.nv-tip{position:absolute;z-index:4;pointer-events:none;font-size:.78rem;padding:4px 8px;border-radius:6px;background:var(--bg-veil);
+  border:1px solid var(--line);color:var(--text);white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nv-zoom{position:absolute;left:max(var(--s2),env(safe-area-inset-left,0px));bottom:var(--s2);z-index:3;display:flex;flex-direction:column;gap:4px}
+.nv-zoom button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-veil);color:var(--text);
+  font:inherit;font-size:1rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nv-zoom button:hover{border-color:var(--line-strong)}
+
+/* The gene card: a panel on the right with a thin rule down its left edge and an arrow on the rule,
+   the way spaCR's side panels collapse. Collapsed, only the rule and the arrow remain. */
+.nv-card{position:absolute;top:0;right:0;bottom:0;z-index:5;width:min(420px,92vw);display:flex;transition:transform .28s ease}
+.nv-card.is-shut{transform:translateX(calc(100% - 14px))}
+.nv-rule{position:relative;width:14px;flex:none}
+.nv-rule::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:1px;background:var(--line-strong)}
+.nv-rule button{position:absolute;top:50%;left:-5px;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--text-dim);cursor:pointer;display:grid;place-items:center;padding:0}
+.nv-rule button:hover{color:var(--text);border-color:var(--accent)}
+.nv-rule svg{width:12px;height:12px;transition:transform .28s ease}
+.nv-card.is-shut .nv-rule svg{transform:rotate(180deg)}
+.nv-body{flex:1;min-width:0;overflow-y:auto;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:var(--s3) var(--s3) var(--s4)}
+.nv-body h2{font-size:1.45rem;font-weight:300;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.nv-id{font-family:var(--mono);font-size:.8rem;color:var(--text-dim)}
+.nv-prod{margin:.35rem 0 0;color:var(--text-dim);font-size:.92rem}
+.nv-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nv-links a{font-size:.76rem;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--text-dim)}
+.nv-links a:hover{color:var(--accent);border-color:var(--accent)}
+.nv-sec{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line)}
+.nv-sec>h3{font-size:.7rem;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);margin:0 0 10px}
+.nv-sec p{font-size:.86rem;margin:0 0 8px}
+.nv-sec .dim{color:var(--text-dim)}
+dl.nv-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.86rem}
+dl.nv-kv dt{color:var(--text-dim)}
+dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
+.nv-bar{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:10px;align-items:center;font-size:.82rem;margin:5px 0}
+.nv-bar i{display:block;height:7px;border-radius:4px;background:var(--code-bg);position:relative;overflow:hidden}
+.nv-bar i b{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}
+.nv-bar em{font-style:normal;text-align:right;font-family:var(--mono);font-size:.76rem;color:var(--text-dim)}
+.nv-plist{list-style:none;margin:0;padding:0}
+.nv-plist li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;text-align:left;background:none;border:0;
+  border-radius:7px;padding:6px 8px;margin:0 -8px;cursor:pointer;color:var(--text);font:inherit;font-size:.86rem}
+.nv-plist li button:hover{background:var(--code-bg)}
+.nv-plist small{color:var(--text-dim);font-size:.74rem}
+.nv-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.nv-dots i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.nv-seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.nv-seg button{flex:1;font:inherit;font-size:.78rem;padding:7px 6px;background:transparent;color:var(--text-dim);border:0;cursor:pointer}
+.nv-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.nv-sel{width:100%;font:inherit;font-size:.84rem;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.nv-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.74rem;color:var(--text-dim)}
+.nv-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.nv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nv-chips button{font:inherit;font-size:.78rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.nv-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.nv-mol{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--code-bg);border:1px solid var(--line);margin:4px 0 10px}
+.nv-mol .nv-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:.82rem;color:var(--text-dim);text-align:center;padding:12px}
+.nv-pl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.72rem;color:var(--text-dim);margin-bottom:8px}
+.nv-pl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.nv-warn{font-size:.8rem;padding:7px 10px;border-radius:8px;border:1px solid color-mix(in srgb,#FF7D45 45%,transparent);color:var(--text);background:color-mix(in srgb,#FF7D45 9%,transparent);margin:0 0 8px}
+.nv-pieces{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.nv-pieces button{font:inherit;font-size:.76rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text-dim);cursor:pointer}
+.nv-pieces button[aria-pressed="true"]{border-color:var(--accent);color:var(--text)}
+.nv-inl{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.nv-card :focus-visible,.nv-stage :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.nv-card,.nv-rule svg{transition:none}}
+@media (max-width:700px){.nv-card{width:100vw}.nv-top{width:calc(100% - 2*var(--s2) - 14px)}}
