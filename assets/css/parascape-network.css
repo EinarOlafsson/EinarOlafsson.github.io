@@ -111,7 +111,7 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.nv-card,.nv-rule svg{transition:none}}
 @media (max-width:700px){.nv-card{width:100vw}.nv-top{width:calc(100% - 2*var(--s2) - 14px)}}
 /* view panel: map, clustering, colour, known / inferred / confidence, legend, source */
-.nv-view{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-height:calc(100vh - 360px);overflow:auto}
+.nv-view{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-height:max(220px,calc(100vh - 480px));overflow:auto}
 .nv-vh{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;font-size:.84rem;font-weight:600;padding:9px 12px;background:transparent;border:0;color:var(--text);cursor:pointer}
 .nv-vh svg{width:12px;height:12px;transition:transform .2s ease}
 .nv-vh[aria-expanded="false"] svg{transform:rotate(-90deg)}
@@ -172,13 +172,45 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 /* phones: a wider, invisible touch area for the card edge, which is swiped to open and close the card */
 @media (max-width:700px){.nv-rule::after{content:"";position:absolute;top:0;bottom:0;left:-14px;right:-8px}}
 .nv-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px}
-/* help panel, bottom left above the zoom buttons; hover devices only */
-.nv-help{position:absolute;left:max(var(--s2),env(safe-area-inset-left,0px));bottom:150px;z-index:3;width:min(330px,calc(100% - 2*var(--s2)));
-  padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  font-size:.74rem;line-height:1.45;color:var(--text-dim);display:grid;gap:3px}
-.nv-help b{color:var(--text);font-size:.78rem}
+.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}
+.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}
+/* Clusters mode: the Network | Clusters switch above the search, and the cluster dock in the View panel */
+.nv-mode{display:inline-flex;margin:0 0 8px;background:var(--bg-veil);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nv-mode button{flex:none;padding:5px 14px}
+.nv-cdock{margin-top:4px}
+.nv-clys{display:grid;gap:2px}
+.nv-cly{display:grid;grid-template-columns:auto auto auto 1fr auto;align-items:center;gap:4px;padding:2px 0}
+.nv-pm{font:inherit;font-size:.8rem;width:22px;height:20px;line-height:1;padding:0;border:1px solid var(--line);border-radius:5px;background:none;color:var(--text-dim);cursor:pointer}
+.nv-pm[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nv-cly-n{font-size:.72rem;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-cly-n small{color:var(--text-dim)}
+.nv-cly-x{font:inherit;font-size:.9rem;line-height:1;padding:0 4px;background:none;border:0;color:var(--text-dim);cursor:pointer}
+.nv-cly-x:hover{color:var(--accent)}
+.nv-cticks{position:relative;height:14px;margin:0 8px;font-size:.62rem;color:var(--text-dim)}
+.nv-cticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.nv-hists{display:grid;gap:4px;margin-top:6px}
+.nv-hist svg{display:block;width:100%;height:auto;cursor:ew-resize;touch-action:none;overflow:visible}
+.nv-hb{fill:var(--text-dim);opacity:.55}
+.nv-hs{fill:var(--accent);opacity:.12}
+.nv-ha{stroke:var(--line-strong);stroke-width:.6}
+.nv-hl{stroke:var(--accent);stroke-width:1.6}
+.nv-ht{fill:var(--text-dim);font-size:7px}
+.nv-cenr{display:grid;gap:1px;max-height:220px;overflow:auto}
+.nv-cenr button{display:flex;justify-content:space-between;gap:8px;width:100%;font:inherit;font-size:.74rem;text-align:left;background:none;border:0;border-radius:6px;padding:3px 4px;color:var(--text);cursor:pointer}
+.nv-cenr button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-cenr button small{color:var(--text-dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nv-cenr button:hover{color:var(--accent)}
+.nv-cenr button.is-pick{background:var(--surface)}
+.nv-cpan{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--surface)}
+.nv-cpan-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.8rem}
+.nv-ckv{font-size:.74rem;margin-top:6px;gap:3px 10px}
+.nv-cadv input{margin-top:2px}
+/* stage change bars: centred on zero, a thin mid line */
+.nv-dbar{grid-template-columns:11.5em 1fr 4.6em}
+.nv-dbar i::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line-strong)}
+/* help box: under the View panel, folds like it, fixed height so the text does not jump */
+.nv-helpbox{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nv-help{height:170px;overflow:auto;padding:0 12px 10px;font-size:.74rem;line-height:1.45;color:var(--text-dim);display:flex;flex-direction:column;gap:5px}
+.nv-help b{color:var(--text)}
 .nv-help a{color:var(--accent)}
 .nv-help-api{font-size:.7rem}
-@media (hover:none),(max-width:700px){.nv-help{display:none}}
-.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}
-.nv-err{font-size:.72rem;color:var(--text-dim);margin:4px 0 0}.nv-err b{color:var(--text)}
