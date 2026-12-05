@@ -211,9 +211,11 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 /* help box: under the View panel, folds like it, fixed height so the text does not jump */
 .nv-helpbox{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg-veil);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nv-help{height:170px;overflow:auto;padding:0 12px 10px;font-size:.74rem;line-height:1.45;color:var(--text-dim);display:flex;flex-direction:column;gap:5px}
+.nv-help[hidden]{display:none}
 .nv-help b{color:var(--text)}
 .nv-help a{color:var(--accent)}
 .nv-help-api{font-size:.7rem}
 /* measurement colour scale */
 .nv-mleg{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:.7rem;color:var(--text-dim);margin-top:8px}
 .nv-mleg i{height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(38,110,190),var(--line) 50%,rgb(208,56,72))}
+body[data-page="parascape-network"] [hidden]{display:none!important}
