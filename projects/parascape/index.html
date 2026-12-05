@@ -35,6 +35,12 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
 .sp2-soon b{color:var(--text)}
 .sp2-tag{font-style:normal;font-size:.72rem;color:var(--text-dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
 .tabs .sp2-off{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-size:15px;color:var(--text-dim);opacity:.42;cursor:not-allowed;user-select:none}
+.sp2-methods{margin-top:2rem;max-width:72ch}
+.sp2-methods h3{margin:0 0 .4rem}
+.sp2-methods details{border-top:1px solid var(--line,rgba(127,127,127,.25));padding:.5rem 0}
+.sp2-methods summary{cursor:pointer;font-weight:600}
+.sp2-methods details p{margin:.5rem 0 0}
+.sp2-mnote{opacity:.8}
 </style>
 </head>
 <body data-page="parascape">
@@ -207,10 +213,44 @@ parascape</code></pre>
       <p class="prose">ParaScape addresses the function of <i>Toxoplasma gondii</i> genes from the combined published record. Quantitative datasets are reprocessed from raw data under a single pipeline so that studies can be compared; the resulting gene profiles are used to relate genes to one another and to infer annotations, each with a calibrated confidence. Results are available through an interactive gene network and the ParaScape desktop application.</p>
       <p class="prose">A manuscript describing ParaScape is in preparation. ParaScape is developed by Einar Olafsson; questions, corrections and missing datasets are welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
       <ul class="ways sp-tools sp2-docs">
-        <li><div class="sp2-doc sp2-soon" id="sp2-doc-methods"><b>Methods</b> <em class="sp2-tag">in preparation</em><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></div></li>
+        <li><a class="sp2-doc" href="#methods" id="sp2-doc-methods"><b>Methods</b><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></a></li>
         <li><a class="sp2-doc" href="/projects/parascape/datasets/"><b>Datasets</b><span>Every dataset in ParaScape, with a link to the data and to the original publication.</span></a></li>
         <li><a class="sp2-doc" href="https://einarolafsson.github.io/parascape/api/parascape.html"><b>API reference</b><span>Every ParaScape module, function and data format.</span></a></li>
       </ul>
+      <div class="sp2-methods" id="methods">
+        <h3>Methods</h3>
+        <p class="prose sp2-mnote">Summary of the current pipeline, written from the ParaScape code (version 0.0.15.0). Each step links to its module in the <a href="https://einarolafsson.github.io/parascape/api/parascape.html">API reference</a>.</p>
+        <details open><summary>1. Datasets</summary>
+          <p class="prose">Public <i>T. gondii</i> datasets were collected from GEO, SRA/ENA, PRIDE, MassIVE and the supplementary tables of publications. Each dataset is listed with its accession and publication on the <a href="/projects/parascape/datasets/">Datasets</a> page. Every download was tested before a dataset was added. Gene identifiers are those of ME49 (ToxoDB); other strains are mapped through ToxoDB syntenic orthologs.</p>
+        </details>
+        <details><summary>2. RNA-seq: re-quantified from the reads</summary>
+          <p class="prose">Every run was quantified with salmon against a combined ME49 and host transcriptome, so that host reads are not assigned to parasite genes; only parasite genes are kept (TPM). Quality control: at least 1,000,000 parasite-assigned reads per run; Spearman correlation of at least 0.8 with the other replicates of its condition; at least 3 passing runs per study. Genes are kept when expressed (TPM ≥ 1) in at least 3 studies. Replicates are averaged per condition. The default representation is the log<sub>2</sub> fold change of each condition against the control of its own study (curated per study), so that laboratory, strain, sequencing depth and batch, which are shared by a condition and its control, cancel.</p>
+        </details>
+        <details><summary>3. Proteomics: one search for every project</summary>
+          <p class="prose">Raw spectra were converted with ThermoRawFileParser and searched with Sage against one database (ME49, human, mouse and common contaminants, with reversed decoys): trypsin (cleavage after K/R, not before P), up to 2 missed cleavages, peptides of 7–50 residues, carbamidomethyl-Cys fixed, Met oxidation and protein N-terminal acetylation variable. Precursor tolerance 10 ppm (15 ppm timsTOF); fragment tolerance 20 ppm (Orbitrap) or 0.5 Da (ion trap). Peptides are kept at q ≤ 0.01 and only when unique to one <i>T. gondii</i> gene. Gene intensity per file is the mean of the three most intense unique peptides (Top3), log<sub>2</sub>-transformed and median-centred per file.</p>
+        </details>
+        <details><summary>4. Chromatin: ATAC-seq and ChIP-seq</summary>
+          <p class="prose">Reads were aligned to ME49 with bowtie2 and peaks called with MACS3. Per gene, the promoter signal is measured in a strand-aware window from 1,000 bp upstream to 200 bp downstream of the transcription start site (log<sub>2</sub> fragments per million + 1; histone marks as log<sub>2</sub> IP over input when an input exists). Only unperturbed samples are used. Each column is checked against tachyzoite expression, with the expected sign fixed in advance (active marks positive, repressive marks not), against shuffled-gene and random-window controls.</p>
+        </details>
+        <details><summary>5. Other gene-level data</summary>
+          <p class="prose">Measurements that cannot be recomputed from raw data (for example CRISPR fitness scores, spatial proteomics assignments, interaction screens) are taken from the published tables, with their source recorded per column. Sequence, domain, predicted-structure (AlphaFold, Foldseek 3Di) and conservation features are computed for every gene.</p>
+        </details>
+        <details><summary>6. Integration: one profile per gene</summary>
+          <p class="prose">Columns are grouped by kind of information (transcript, translation, interaction, sequence, structure, conservation and others). Within a kind, a gene is covered when at least half its columns are measured; missing values are filled with the column median and each column is z-scored. Each study is scaled by 1/√(its columns), so a study with 40 conditions counts as much as one with 2, and each kind of information is scaled by its weight/√(its columns), so a kind with many columns cannot outvote one with few. The blocks are joined and whitened by PCA (99 % of the variance). The weights were chosen by how well the result predicts known annotations of gene families withheld from the choice. Annotations (labels) are never used as input.</p>
+        </details>
+        <details><summary>7. Maps and clusters</summary>
+          <p class="prose">Genes are connected in a cosine k-nearest-neighbour graph (15 neighbours) and clustered with Leiden (constant Potts model, resolution 0.005); five random seeds are combined into a consensus (average linkage on 1 − co-association), and each gene carries a confidence, its mean co-association with the rest of its cluster. The settings were chosen by a search over methods and settings evaluated on withheld genes; the 905 clusterings and 168 two-dimensional maps (UMAP, PHATE, PaCMAP, MDE, TriMap) from that search can be selected on the network page. Clusters are tested for enrichment of every label (hypergeometric test, Benjamini–Hochberg), with the enrichment reported against shuffled labels.</p>
+        </details>
+        <details><summary>8. Inferred annotations and their confidence</summary>
+          <p class="prose">For one label and one clustering, a gene without a known value is given the most frequent known value of its cluster. The confidence is calibrated: each known gene is hidden in turn and called from the other known members of its cluster, and an isotonic curve is fitted from the share of agreeing members to whether the call was right. A confidence of 0.7 therefore means that about 70 % of calls made at that level were right on hidden known genes; labels with too few hidden-gene calls get no inference. For labels recorded only as positives (for example host-facing from publications), absent genes count as unlabelled, not negative. The same code runs in Python and in the browser, and tests hold the two equal.</p>
+        </details>
+        <details><summary>9. Co-clustering across all clusterings</summary>
+          <p class="prose">For a gene and a label category, the share of the category members found in the gene's cluster is averaged over every clustering in which the gene is clustered, and compared with random gene sets of the same size, the same set being used in every clustering. Permutations are adaptive, up to 200,000; p values are empirical and corrected by Benjamini–Hochberg. The gene card shows a result when FDR ≤ 5 % and the co-clustering is at least 1.5 times chance.</p>
+        </details>
+        <details><summary>10. Gene-set search</summary>
+          <p class="prose">For a list of genes, every map is scored by the median distance between the genes divided by the median distance of 5,000 fixed random gene pairs on the same map, and every clustering by the share of the gene pairs that share a cluster, divided by the share expected from the cluster sizes alone.</p>
+        </details>
+      </div>
     </div>
   <div class="sp2-links" aria-labelledby="sp-links-h">
     <div class="wrap">
