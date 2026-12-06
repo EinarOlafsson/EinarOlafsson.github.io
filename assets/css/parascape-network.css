@@ -219,3 +219,23 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-mleg{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:.7rem;color:var(--text-dim);margin-top:8px}
 .nv-mleg i{height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(38,110,190),var(--line) 50%,rgb(208,56,72))}
 body[data-page="parascape-network"] [hidden]{display:none!important}
+/* dataset tally (item 119): a small dot right of the search field opens studies and samples by modality */
+.nv-top .nv-search{display:flex;align-items:center;gap:6px}
+.nv-top .nv-search input{flex:1;min-width:0}
+.nv-dot{flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;
+  background:var(--bg-veil);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nv-dot span{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.nv-dot:hover,.nv-dot[aria-expanded="true"]{border-color:var(--accent)}
+.nv-dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nv-tally{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-veil);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.76rem;max-height:min(70vh,560px);overflow:auto}
+.nv-tally-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.82rem;margin-bottom:6px}
+.nv-tally-h b{font-weight:400}
+.nv-tally table{width:100%;border-collapse:collapse}
+.nv-tally th,.nv-tally td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.nv-tally th[scope="row"],.nv-tally thead th:first-child{text-align:left}
+.nv-tally thead th{color:var(--text-dim)}
+.nv-tally tr.is-sub th{padding-left:14px;color:var(--text-dim)}
+.nv-tally tr.is-sub td{color:var(--text-dim)}
+.nv-tally tfoot th,.nv-tally tfoot td{border-bottom:0;font-weight:600}
+.nv-tally p{margin:6px 0 0;color:var(--text-dim);font-size:.7rem;line-height:1.4}
