@@ -281,3 +281,23 @@ body[data-page="parascape-network"] [hidden]{display:none!important}
 .nv-qc-w{margin-top:4px;color:var(--text-dim)}
 .nv-qc-st{font-size:.72rem;margin:8px 0 0;color:var(--text);line-height:1.4}
 @media (max-width:700px){.nv-tally.is-wide{width:calc(100vw - 2*var(--s2) - 14px)}.nv-twrap{max-height:60vh}}
+/* item 130: the ParaScape app shows this page in its own window (body.ps-app; never set on the website): no site
+   header, section tabs or footer, the stage fills the window; body.ps-panel = only the dataset panel of the dot */
+body.ps-app .site-header,body.ps-app .tabbar,body.ps-app .site-footer,body.ps-app .skip{display:none}
+body.ps-app .nv-stage{height:100dvh}
+body.ps-panel .nv-stage>:not(.nv-top),body.ps-panel .nv-top>:not(.nv-tally){display:none}
+body.ps-panel .nv-top{position:static;width:auto;padding:var(--s2)}
+body.ps-panel .nv-tally,body.ps-panel .nv-tally.is-wide{width:auto;max-height:none;margin:0}
+body.ps-panel .nv-twrap{max-height:calc(100dvh - 140px)}
+body.ps-panel #nv-tally-x{display:none}
+.nv-app-ps{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:4px 0}
+.nv-app-p{display:flex;flex-direction:column;gap:2px;font-size:.72rem}
+.nv-app-in{font:inherit;font-size:.78rem;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg-veil);color:var(--text);min-width:0}
+.nv-app-q{width:100%;margin:4px 0}
+.nv-app-sl{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:2px;font-size:.72rem}
+.nv-app-s{align-items:flex-start}
+.nv-app-list{display:flex;flex-direction:column;gap:3px;margin:4px 0}
+.nv-app-li{display:flex;flex-direction:column;padding:3px 6px;border:1px solid var(--line);border-radius:8px}
+.nv-app-li.is-on{border-color:var(--accent)}
+.nv-app-li small{color:var(--text-dim);font-size:.68rem}
+.nv-qc-st.is-err{color:#e07a5f}
