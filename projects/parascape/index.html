@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="x-default" href="https://einarolafsson.github.io/projects/parascape/">
 
 <title>ParaScape: gene evidence for Toxoplasma and Plasmodium</title>
-<meta name="description" content="ParaScape 0.0.15.0: everything measured about Toxoplasma gondii genes, reprocessed into one table — transcript, protein, chromatin, fitness, interaction, localisation and structure — with a gene network in the browser and calibrated inference of function.">
+<meta name="description" content="ParaScape 0.0.16.0: everything measured about Toxoplasma gondii genes, reprocessed into one table — transcript, protein, chromatin, fitness, interaction, localisation and structure — with a gene network in the browser and calibrated inference of function.">
 <style>
 .sp2-docs{margin-top:var(--s3)}
 .sp2-doc{display:block;text-decoration:none;color:inherit}
@@ -126,8 +126,8 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
         <p class="prose">The platform uses multidimensional gene profiles to identify functional relationships and predict functions for uncharacterized genes. An interactive gene network enables exploration of gene similarities, functional associations, and supporting experimental evidence.</p>
         <p class="prose">Data from <i>Plasmodium falciparum</i> are included to facilitate comparative analyses across apicomplexan parasites. Future development will incorporate newly available <i>T. gondii</i> datasets and expand coverage to additional apicomplexan species and their hosts, supporting comparative functional genomics and the investigation of host–parasite interactions.</p>
         <ul class="facts">
-          <li>Version <b>0.0.15.0</b></li>
-          <li>Released <b>2026-11-29</b></li>
+          <li>Version <b>0.0.16.0</b></li>
+          <li>Released <b>2026-12-10</b></li>
           <li>Python <b>3.12 or newer</b></li>
         </ul>
         <div class="btns">
@@ -135,7 +135,7 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
           <a class="btn" href="#install">Install</a>
           <a class="btn" href="https://einarolafsson.github.io/parascape/guide.html">User guide</a>
           <a class="btn" href="https://github.com/EinarOlafsson/parascape">Source code</a>
-          <a class="btn" href="https://pypi.org/project/parascape/0.0.15.0/">PyPI</a>
+          <a class="btn" href="https://pypi.org/project/parascape/0.0.16.0/">PyPI</a>
         </div>
       </div>
       <figure class="sp-map">
@@ -187,7 +187,7 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
   </div>
   <section id="install" class="sp-sec panel-sec" role="tabpanel" aria-labelledby="tab-install" tabindex="-1">
     <div class="wrap">
-      <h2 id="sp-install-h">Install ParaScape 0.0.15.0</h2>
+      <h2 id="sp-install-h">Install ParaScape 0.0.16.0</h2>
       <div class="grid two">
         <div>
           <h3>PyPI</h3>
@@ -219,7 +219,7 @@ parascape</code></pre>
       </ul>
       <div class="sp2-methods" id="methods">
         <h3>Methods</h3>
-        <p class="prose sp2-mnote">Summary of the current pipeline, written from the ParaScape code (version 0.0.15.0). The modules are documented in the <a href="https://einarolafsson.github.io/parascape/api/parascape.html">API reference</a>. Steps 1–10 describe <i>T. gondii</i>; step 11 describes <i>P. falciparum</i>.</p>
+        <p class="prose sp2-mnote">Summary of the current pipeline, written from the ParaScape code (version 0.0.16.0). The modules are documented in the <a href="https://einarolafsson.github.io/parascape/api/parascape.html">API reference</a>. Steps 1–10 describe <i>T. gondii</i>; step 11 describes <i>P. falciparum</i>.</p>
         <details open><summary>1. Datasets</summary>
           <p class="prose">Public <i>T. gondii</i> datasets were collected from GEO, SRA/ENA, PRIDE, MassIVE and the supplementary tables of publications. Each dataset is listed with its accession and publication on the <a href="/projects/parascape/datasets/">Datasets</a> page. Gene identifiers are those of ME49 (ToxoDB); other strains are mapped through ToxoDB syntenic orthologs.</p>
           <p class="prose">Nothing is removed when data are added: every run, peptide, chromatin column and gene is kept with the values needed to judge it (counts, q values, quality-control numbers, flags), and every threshold below is applied when the data are used, as a parameter whose default is stated here; the ParaScape app shows what each setting keeps. Raw reads and spectra are deleted after processing; the processed values are kept.</p>
@@ -262,7 +262,7 @@ parascape</code></pre>
       <h2 id="sp-links-h">Links and licence</h2>
       <ul class="links">
         <li><a class="row" href="https://github.com/EinarOlafsson/parascape"><b>Source code</b><span>GitHub repository, issues and releases.</span></a></li>
-        <li><a class="row" href="https://pypi.org/project/parascape/0.0.15.0/"><b>PyPI</b><span>The parascape package.</span></a></li>
+        <li><a class="row" href="https://pypi.org/project/parascape/0.0.16.0/"><b>PyPI</b><span>The parascape package.</span></a></li>
         <li><a class="row" href="https://einarolafsson.github.io/parascape/"><b>Documentation</b><span>User guide, Python API and a 40-slide introduction.</span></a></li>
         <li><a class="row" href="https://huggingface.co/datasets/einarolafsson/parascape-data"><b>Data</b><span>The reprocessed data, on Hugging Face.</span></a></li>
         <li><a class="row" href="/projects/parascape-network/"><b>Gene network</b><span>Follow a gene to its partners in the browser, and see which measurements support each link.</span></a></li>
