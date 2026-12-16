@@ -123,6 +123,11 @@ dl.nv-kv dd{margin:0;overflow-wrap:anywhere}
 .nv-seg button:disabled{opacity:.4;cursor:not-allowed}
 .nv-rng input{width:100%;accent-color:var(--accent)}
 .nv-rng.is-off{opacity:.45}
+/* cluster granularity ladder (instruction 140 item 14): one slider over the precomputed resolution
+   rungs, from few large clusters on the left to many small ones on the right */
+.nv-lvl{margin-top:10px}
+.nv-lvl input{width:100%;accent-color:var(--accent)}
+.nv-lvl-ends{display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px}
 .nv-leg{margin-top:10px;display:grid;gap:2px;max-height:300px;overflow:auto}
 .nv-lr{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px;padding:2px 4px;border-radius:6px}
 .nv-lr.is-pick{background:var(--surface)}
