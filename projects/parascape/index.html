@@ -124,7 +124,7 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
         <p class="lede">Integrative gene annotation and functional inference in <i>Toxoplasma gondii</i>.</p>
         <p class="prose">ParaScape integrates published transcriptomic, proteomic, epigenomic, genetic fitness, molecular interaction, subcellular localization, and protein structural data into a unified gene-level dataset through a standardized computational pipeline.</p>
         <p class="prose">The platform uses multidimensional gene profiles to identify functional relationships and predict functions for uncharacterized genes. An interactive gene network enables exploration of gene similarities, functional associations, and supporting experimental evidence.</p>
-        <p class="prose">Data from <i>Plasmodium falciparum</i> are included to facilitate comparative analyses across apicomplexan parasites. Future development will incorporate newly available <i>T. gondii</i> datasets and expand coverage to additional apicomplexan species and their hosts, supporting comparative functional genomics and the investigation of host–parasite interactions.</p>
+        <p class="prose">Data from <i>Plasmodium falciparum</i> are included to facilitate comparative analyses across apicomplexan parasites, with 5,720 genes and their own map and network. <i>Cryptosporidium</i> spp. are at the first stage of the build: genes, annotation, orthology and predicted structures are in, and the measurement and label build is in progress. Future development will expand coverage to further apicomplexan species and their hosts, supporting comparative functional genomics and the investigation of host–parasite interactions.</p>
         <ul class="facts">
           <li>Version <b>0.0.16.0</b></li>
           <li>Released <b>2026-12-10</b></li>
@@ -139,8 +139,8 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
         </div>
       </div>
       <figure class="sp-map">
-        <picture><source data-theme-dark="" media="(prefers-color-scheme: dark)" srcset="/assets/img/parascape/map.dark.webp" width="640" height="480"><img src="/assets/img/parascape/map.light.webp" width="640" height="480" alt="ParaScape gene map: 7,687 points, one per gene, with six gene clusters coloured and named" fetchpriority="high"></picture>
-        <figcaption>Gene map of <i>T. gondii</i>: 7,687 genes positioned by UMAP of their integrated profiles. Six clusters are coloured and named after the annotation shared by their known members; all other genes are grey.</figcaption>
+        <picture><source data-theme-dark="" media="(prefers-color-scheme: dark)" srcset="/assets/img/parascape/map.dark.webp" width="640" height="480"><img src="/assets/img/parascape/map.light.webp" width="640" height="480" alt="ParaScape gene map: 8,140 points, one per gene, with six gene clusters coloured and named after what their known members are" fetchpriority="high"></picture>
+        <figcaption>Gene map of <i>T. gondii</i>: all 8,140 genes positioned by UMAP of their integrated profiles. Six clusters are coloured and named after the annotation shared by their known members, from a cluster that is 92 % ribosomal to one that holds nine times its share of the proteins known to act on the host cell; all other genes are grey.</figcaption>
       </figure>
     </div>
   </section>
@@ -148,7 +148,7 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
     <div class="wrap">
       <h2 id="sp2-data-h">What it brings together</h2>
       <ul class="ways sp-tools">
-        <li><b>Transcript</b><span>Nearly 2,800 public RNA-seq runs, every one requantified from its raw reads against the same reference.</span></li>
+        <li><b>Transcript</b><span>Over 3,000 public RNA-seq runs, every one requantified from its raw reads against the same reference.</span></li>
         <li><b>Protein</b><span>Public proteomes re-searched from their raw spectra with one engine, database and quantification.</span></li>
         <li><b>Translation</b><span>Ribosome profiling, for what is being made as well as what is transcribed.</span></li>
         <li><b>Chromatin</b><span>ATAC-seq and ChIP-seq, realigned and summarised at each gene's promoter.</span></li>
@@ -166,7 +166,7 @@ body[data-page="parascape"] .tabs [role="tablist"]{gap:16px}
       <ul class="ways sp-tools">
         <li><b>Gene lookup</b><span>The <a href="/projects/parascape-network/">gene network</a> places each gene on a genome-wide map and lists its connections, the evidence supporting each, its predicted structure and its expression.</span></li>
         <li><b>Label inference</b><span>Genes are clustered on their integrated profiles; unannotated genes are assigned the annotation most common among the known members of their cluster, with a calibrated confidence, for localization, complex, pathway, interaction module, enzyme class, cell-cycle phase and further label sets.</span></li>
-        <li><b>Alternative maps and clusterings</b><span>Over 160 embeddings and 900 clusterings from the method search can be selected; inferences are recomputed for the selected clustering.</span></li>
+        <li><b>Alternative maps and clusterings</b><span>139 alternative maps built from different subsets of the data — 78 for <i>T. gondii</i> and 61 for <i>Plasmodium</i> — each with its own clustering, can be selected; inferences are recomputed for the selected clustering.</span></li>
         <li><b>Gene-set search</b><span>For a user-defined gene set, maps and clusterings are ranked by how closely the set co-localizes, relative to random genes and to chance.</span></li>
         <li><b>Integration of new data</b><span>In the desktop application, gene-level tables can be joined to the existing evidence; unresolved identifiers are reported.</span></li>
       </ul>
@@ -214,6 +214,7 @@ parascape</code></pre>
       <p class="prose">A manuscript describing ParaScape is in preparation. ParaScape is developed by Einar Olafsson; questions, corrections and missing datasets are welcome as <a href="https://github.com/EinarOlafsson/parascape/issues">GitHub issues</a>.</p>
       <ul class="ways sp-tools sp2-docs">
         <li><a class="sp2-doc" href="#methods" id="sp2-doc-methods"><b>Methods</b><span>How every dataset was reprocessed, how genes are compared, how calls are made and how far each is tested.</span></a></li>
+        <li><a class="sp2-doc" href="/projects/parascape/figures/"><b>Paper figures</b><span>Every figure of the manuscript with its legend, and one figure for each label the map can be read by.</span></a></li>
         <li><a class="sp2-doc" href="/projects/parascape/datasets/"><b>Datasets</b><span>Every dataset in ParaScape, with a link to the data and to the original publication.</span></a></li>
         <li><a class="sp2-doc" href="https://einarolafsson.github.io/parascape/api/parascape.html"><b>API reference</b><span>Every ParaScape module, function and data format.</span></a></li>
       </ul>
