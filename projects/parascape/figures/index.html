@@ -83,6 +83,7 @@
 <li><a href="#fig4">Figure 4</a></li>
 <li><a href="#fig5">Figure 5</a></li>
 <li><a href="#figpf2">Figure 2, <em>P. falciparum</em></a></li>
+<li><a href="#figpf3">Figure 3, <em>P. falciparum</em></a></li>
 <li><a href="#sup2">Supplementary figure 2</a></li>
 <li><a href="#sup3">Supplementary figure 3</a></li>
 <li><a href="#sup4">Supplementary figure 4</a></li>
@@ -171,6 +172,14 @@
 <p><strong>(G)</strong> What stands in for a measurement that was never made, inside the mass-spectrometry abundance data: 2.5 for the value left missing, 5.1 for a zero, 6.5 for the median of the column and 7.2 for a value drawn at random from the measurements the column did make. The ranking is the one <em>Toxoplasma</em> gives, but about a fifth of the size: this parasite carries far less mass spectrometry, so less of the map rests on it.</p>
 <p><strong>(F)</strong> The clustering grid is trimmed to a square: the sweep was run to 110 neighbours, and the columns beyond that are not drawn.</p>
 <p>Drawn by the same <code>draw_figure_2.py</code> with <code>PARASCAPE_PARASITE=plasmodium</code>, from <code>controls_pf/auprc_sweeps_v2.jsonl</code>.</p></div>
+</section>
+<section class="pf-fig" id="figpf3">
+  <h2>Figure 3, <em>Plasmodium falciparum</em></h2>
+  <a href="/assets/img/parascape/figures/figure_3_pf.webp"><img src="/assets/img/parascape/figures/figure_3_pf.webp" width="2047" height="2481" alt="Figure 3, Plasmodium falciparum" loading="lazy" decoding="async"></a>
+  <div class="pf-legend"><p>PRELIMINARY (rebuilt 2026-12-29). The panels are those of figure 3 above, read on the <em>P. falciparum</em> map. The label types this parasite carries are its hyperLOPIT compartment, its crosslinking-mass-spectrometry complex, its enzyme class, its position in the blood cycle, its life-cycle stage and its fitness in culture.</p>
+<p><strong>(A)</strong> The map, once per label type, with the genes carrying that label in the colour of the type and every other gene grey. <strong>(B)</strong> How much of a label one cluster holds, clusters ranked. <strong>(C)</strong> Precision against recall, one point per label. <strong>(D)</strong> What a call is worth against guessing: the grey part is the share of held-out genes that the commonest label of that axis would get right, the teal part what the map adds. <strong>(E)</strong> Confidence against accuracy, with the dotted line what a confidence of that size promises. <strong>(F)</strong> The new labels by confidence. <strong>(G)</strong> What losing the gene costs the parasite, per label type, with the median as a black line. <strong>(H)</strong> The new labels by life-cycle stage. <strong>(I)</strong> Where newly labelled genes sit in the blood cycle, against the established ones. <strong>(J)</strong> How many genes each label type reaches. <strong>(K to M)</strong> Three groups gene by gene: the gene and its neighbours as a network, and beside it what each kind of measurement contributes, one column per gene, the colour of a node matching the circle under its column. A cross is a measurement that gene never had.</p>
+<p>Panel letters now run without a gap. <em>P. falciparum</em> has only one fitness screen, so the panel that reads a second growth condition is left out, and the letters after it move up rather than leaving a hole.</p>
+<p>Drawn by <code>draw_figure_3.py --parasite plasmodium</code>.</p></div>
 </section>
 <h2 class="pf-group">Supplementary</h2>
 <section class="pf-fig" id="sup2">
