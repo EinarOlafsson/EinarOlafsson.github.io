@@ -9,6 +9,6 @@
   "parascape": {
     "version": "0.0.16.0"
   },
-  "built": "2026-12-30T18:12:50Z",
-  "trigger": "repository_dispatch"
+  "built": "2026-12-31T14:33:52Z",
+  "trigger": "schedule"
 }
